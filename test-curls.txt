@@ -1,0 +1,14 @@
+
+# 1) Login as admin
+curl -s -X POST http://localhost:3000/login -H "Content-Type: application/json" -d '{"username":"admin","password":"adminpass"}' | jq
+
+# 2) Login as mod
+curl -s -X POST http://localhost:3000/login -H "Content-Type: application/json" -d '{"username":"mod","password":"modpass"}' | jq
+
+# 3) Login as user (alice)
+curl -s -X POST http://localhost:3000/login -H "Content-Type: application/json" -d '{"username":"alice","password":"alicepass"}' | jq
+
+# Example: after saving token in TOKEN env var
+# curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/admin/dashboard
+# curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/moderator/manage
+# curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/user/profile
